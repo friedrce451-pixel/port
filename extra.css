@@ -1,0 +1,69 @@
+body:not(.night){--paper:#fffafa;--wall:#fff4f7;--w:white}
+body:not(.night) #room{background:linear-gradient(#fffdfd 0%,#fff6f9 67%,#fffbfb 68%)}
+#room{transition:background .5s}
+#room:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 38% 48%,#ffd881a1,transparent 53%);opacity:0;transition:opacity .6s}
+#warmLight{opacity:0;transition:opacity .45s}
+#room.lampOn:before,#room.lampOn #warmLight{opacity:1}
+.lampOn [data-do=lamp]{filter:drop-shadow(0 0 10px #ffac34)}
+.night .lampOn .layer:nth-child(4){filter:drop-shadow(0 0 30px #ffc13280)}
+.night #room:not(.lampOn) .layer:nth-child(4){filter:brightness(.78)}
+#room[data-weather="1"] #sky stop{stop-color:#8199b8}
+#room[data-weather="2"] #sky stop{stop-color:#b8c9e5}
+#room[data-weather="3"] #sky stop:first-child{stop-color:#845baf}
+#room[data-weather="3"] #sky stop:last-child{stop-color:#ffc07a}
+#room:not([data-weather="0"]) #sun,.night #sun{opacity:0}
+.rain{animation:rain .78s linear infinite}.snow{animation:snow 4.6s linear infinite}
+@keyframes rain{from{translate:26px -210px}to{translate:-24px 220px}}
+@keyframes snow{from{translate:-12px -220px}50%{translate:12px 0}to{translate:-8px 221px}}
+#weatherList,#chat,#player,#mini{position:absolute;z-index:9;background:var(--w);border:2px solid var(--fg);box-shadow:4px 4px 0 var(--fg);padding:8px;font: bold 14px monospace}
+#weatherList{display:flex;gap:2px;border-radius:14px}
+#weatherList button,#chat .choices>*{padding:10px 9px;border-radius:7px}
+#weatherList button[aria-pressed=true],#weatherList button:hover,#chat .choices>*:hover{background:#ffcade;color:#332535}
+#chat{width:min(340px,90vw);padding:16px 18px;left:calc(50% + min(19vw,31svh));top:calc(50% - min(5vw,7svh));transform:translate(-50%,-100%);font:16px/1.45 monospace;box-shadow:0 4px var(--fg),0 -4px var(--fg),4px 0 var(--fg),-4px 0 var(--fg),6px 7px #efa0b8;border:4px solid var(--w);outline:2px solid #ffbad4;animation:none}
+#chat:after{content:'';position:absolute;bottom:-16px;left:70%;width:18px;height:18px;background:var(--w);border-right:4px solid var(--fg);border-bottom:4px solid var(--fg);transform:rotate(45deg)}
+#skipTalk{position:absolute;right:9px;top:4px;font-size:24px;width:36px}.byline{color:#b73d70;font-weight:bold;letter-spacing:.08em}.night .byline{color:#ffbed3}#talkText{min-height:5.8em;margin:6px 0;cursor:pointer}
+#chat .choices{display:flex;gap:6px;font-weight:bold;font-size:14px}#chat .choices>*{background:var(--paper)}
+#kitty #napCat,#kitty.rest #walkCat{display:none}#kitty.rest #napCat{display:block}
+.paw{animation:step .32s infinite alternate;transform-box:fill-box;transform-origin:top}.paw1,.paw2{animation-delay:-.32s}
+@keyframes step{from{rotate:26deg}to{rotate:-26deg}}
+#player,#mini{position:fixed;right:24px;bottom:85px;border-radius:18px;padding:14px;width:min(355px,91vw);z-index:12}
+#player .bar{margin-bottom:10px}#player button{padding:4px 10px}#stream{min-height:152px}#player iframe{border:none;border-radius:12px}#player a{display:inline-block;margin:9px 0 0;text-decoration:underline}
+#mini{width:50px;height:50px;font-size:20px;padding:0;bottom:24px}
+.playing #mini,.playing .layer:nth-child(4) [data-do=music]{animation:beat .6s infinite;transform-box:fill-box;transform-origin:center}
+#process{display:block}#steps{display:flex;gap:12px}
+#steps button{color:#281e28;background:var(--card);flex:1;border-radius:12px;border:2px solid transparent;font-weight:bold;font-size:clamp(16px,1.55vw,26px);letter-spacing:-.04em;padding:34px 0 26px;transition:.25s}
+#steps svg{margin:auto auto 25px;display:block;width:42%;max-width:105px;transition:.3s}
+#steps button:hover svg{transform:translateY(-8px) rotate(6deg)}#steps button[aria-pressed=true]{border-color:#281e28;box-shadow:0 5px #281e28;transform:translateY(-6px)}
+#story{margin-top:35px;max-width:760px;font-size:clamp(18px,1.75vw,27px);min-height:4.8em}#story a{text-decoration:underline}
+.links{gap:12px}.links a,.links button{display:flex;align-items:center;gap:11px;padding:14px 18px;background:var(--w);border-radius:30px;border:1px solid #b88e9f66;transition:.2s;font-size:clamp(16px,1.5vw,26px);letter-spacing:-.035em}
+.links a:first-child{text-decoration:none}.links span{font: bold 17px monospace;transition:.22s}.links a:hover span{transform:rotate(-15deg) scale(1.22)}.links a:hover,.links button:hover{box-shadow:0 4px #362736;color:#302331;background:#ffdaea}.links button{font-size:16px}#compose{background:var(--fg);color:var(--w)}article textarea{margin:12px 0;width:100%;border:0;font:17px Arial;border-radius:10px;padding:16px;resize:vertical}
+@media(max-width:850px){#steps{gap:7px}#steps button{font-size:14px}#chat{left:53%;top:43%}}
+@media(max-width:680px){#chat{left:50%;top:45%;font-size:14px}#steps{display:grid;grid-template-columns:repeat(6,1fr);gap:13px 8px}#steps button{grid-column:span 2;padding:18px 0}#steps button:nth-child(n+4){grid-column:span 3}#steps svg{width:48px;margin-bottom:10px}.links a,.links button{padding:12px;gap:5px;font-size:15px}.links{gap:7px}#weatherList{font-size:13px}#player{right:4vw}#story{min-height:8em}}
+#game{height:calc(var(--panel) + 76svh);--panel:calc(min(90vw,1476px)*.327273 + 135px);position:relative;margin:40px 0 0}
+#pin{position:sticky;top:max(76px,calc(50svh - var(--panel)/2));height:var(--panel)}
+#swarm,#greet,#arcade{position:absolute;inset:0;width:100%;height:100%}
+#swarm{height:calc(100% - 135px);top:60px;opacity:calc(1 - var(--gameOpacity));pointer-events:none}
+#greet{opacity:var(--helloOpacity);text-align:right}
+#greet span,#greet small{position:absolute;right:4%;bottom:50%;transform:translateY(50%);margin:0}#greet small{bottom:calc(50% - 52px);font:14px monospace;right:5%}
+#greet:hover span{background:var(--accent);color:#241927}
+#arcade{opacity:var(--gameOpacity);pointer-events:none}#pin.ready #arcade{pointer-events:auto}#pin.ready #greet{pointer-events:none}
+#run{display:block}#contact{padding-bottom:4vh}#contact footer{margin-top:25svh}
+@media(max-width:680px){#game{--panel:395px}#swarm{height:150px;top:50px;width:125%;left:0}#pin{overflow:hidden}#greet{text-align:center}#greet span,#greet small{right:50%;transform:translate(50%,50%);bottom:36%;white-space:nowrap}#greet small{bottom:21%}#contact footer{margin-top:28svh}}
+@media(max-height:610px){#pin{top:18px}#game{--panel:calc(56svh + 124px)}#run{height:56svh}}
+#camera{pointer-events:none}.avatar{pointer-events:auto}
+#room:has(#chat:not([hidden])) h1,#room:has(#chat:not([hidden])) #tip{opacity:0}
+#room:has(#chat:not([hidden])) .hand{display:none}
+#chat{top:max(325px,calc(50% - min(5vw,7svh)))}
+@media(max-width:850px){#chat{top:max(296px,44%)}}
+@media(max-height:660px){#chat{font-size:14px;top:285px}}
+#stage{pointer-events:none}#room{touch-action:pan-y}
+.hot:focus:not(:focus-visible){outline:none}
+#mini{bottom:90px}
+.lampOn #warmLight{opacity:.83}
+#player button{font-weight:bold}
+#pin:not(.ready) #arcade *{pointer-events:none}
+html{overflow-x:clip}
+#pin{overflow:visible}
+#swarm{inset:auto;left:-30%;top:calc(60px - (100% - 135px)*1.5);width:160%;height:calc((100% - 135px)*4)}
+#contact{overflow-y:clip;overflow-x:visible}
+@media(max-width:680px){#swarm{top:-175px;left:-37.5%;width:200%;height:600px}}

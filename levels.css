@@ -1,0 +1,56 @@
+#player .bar strong{margin-right:auto}
+#player .bar{gap:5px}
+#player.compact{width:216px;padding:6px;right:12px;bottom:12px;border-radius:13px}
+#player.compact .bar{margin:0 0 4px;font-size:15px}
+#player.compact a{display:none}
+#player.compact button{padding:3px 7px}
+.mobileGrid{grid-template-columns:repeat(3,1fr)}
+.drape{transform-origin:0 0;transition:transform .7s cubic-bezier(.35,.05,.2,1)}
+.drawn .drape{transform:scaleX(2.225)}
+#zoomTools{position:absolute;left:3%;bottom:90px;display:flex;align-items:center;background:var(--w);border:1px solid #774c413d;box-shadow:0 3px #48201512;padding:4px 7px;border-radius:30px;z-index:7}
+#zoomTools button{font:20px Petal,monospace;min-width:34px;min-height:32px}
+#zoomTools button:hover{color:#c34979}
+#zoomTools #zoomReset{font:15px Petal,monospace;min-width:54px;border-left:1px solid #8768544d}
+#zoomTools input{width:96px;accent-color:#b76677;cursor:pointer;touch-action:none}
+#room.inspected #stage{left:50%;transition:scale .2s;scale:var(--magnify);transform-origin:0 0}
+#room.inspected .layer:nth-child(5),#room.inspected .avatar,#room.inspected #signature,#room.inspected h1,#room.inspected:after{opacity:0;pointer-events:none}
+#room.inspected .layer:nth-child(5) *{pointer-events:none}
+#room.inspected .layer:nth-child(5){transform:translate3d(-24%,32%,65px)}
+#stairs{height:260svh;position:relative}
+#stairs canvas{display:block;position:sticky;top:0;width:100%;height:100svh;image-rendering:pixelated}
+@media(max-width:930px){
+ #zoomTools{bottom:calc(4% + 105px);left:50%;transform:translateX(-50%)}
+ #zoomTools input{width:82px}
+ #player.compact{bottom:auto;top:77px}
+ #room.inspected #zoomTools{bottom:calc(4% + 102px)}
+}
+@media(max-height:675px){
+ #zoomTools,#room.inspected #zoomTools{left:auto;right:3%;transform:none;bottom:70px}
+}
+@media(prefers-reduced-motion:reduce){#stairs{display:none}.drape{transition:none}}
+#room.inspected #camera #signature,#room.inspected #asideLine{display:none}
+#track audio{display:block;width:100%}
+#player.compact:has(audio){width:min(290px,90vw)}
+#player .artist{display:block;margin:-4px 0 12px;color:var(--fg);font-size:16px}
+#player.compact .artist{display:none}
+#player audio{height:40px;accent-color:#b25d79}
+#player.compact audio{height:34px}
+#room.leaving .avatar,#room.leaving #signature,#room.leaving #asideLine,#room.leaving #camera:after{visibility:hidden!important}
+#room.leaving .controls,#room.leaving #zoomTools{opacity:var(--toolAlpha,1)}
+#room.pastControls .controls,#room.pastControls #zoomTools{pointer-events:none}
+#room:before{mask-image:linear-gradient(black 70%,transparent)}
+body:not(.night) #room{background:linear-gradient(180deg,#fffdfc,#ffefef 54%,#fffbfb 95%)}
+#room .layer:first-child{mask-image:linear-gradient(black 89%,transparent)}
+#stairs{background:linear-gradient(#fffbfb,#fce1cf 18%,#fbe1ce 78%,var(--paper))}
+.night #stairs{background:linear-gradient(#0e0e0d,#35251e 16%,#35251e 75%,var(--paper))}
+#stairs canvas{mask-image:linear-gradient(to bottom,transparent,black var(--fadeStart,0%),black var(--fadeEnd,100%),transparent)}
+#passageWalker{position:fixed;top:0;left:0;z-index:4;pointer-events:none;image-rendering:pixelated;transform-origin:0 0;will-change:transform}
+#about{padding-top:calc(120px + 8vw)}
+#about .sticker{top:calc(110px + 8vw)}
+#about .sticker.star{top:62%}
+@media(prefers-reduced-motion:reduce){#about{padding-top:7vw}#about .sticker{top:10%}#about .sticker.star{top:24%}}
+#tourLine{position:fixed;z-index:6;pointer-events:none;box-sizing:border-box;font:clamp(16px,1.55vw,22px)/1.15 Petal,monospace;width:min(14em,calc(100vw - 24px));padding:.62em .76em;color:#382637;background:#fffafa;border:3px solid #382637;box-shadow:inset 0 -4px #ffdce7,4px 5px #673c3b40;white-space:nowrap}
+#tourLine:before,#tourLine:after{content:"";position:absolute;top:100%;left:var(--tip);border:10px solid transparent;border-top:13px solid #382637}
+#tourLine:after{margin-top:-5px;border-top-color:#ffdce7}
+#tourLine i{display:inline-block;width:.4em;height:.8em;margin-left:3px;background:#cf7493;animation:blinkTour .7s steps(2) infinite}
+@keyframes blinkTour{50%{opacity:0}}
